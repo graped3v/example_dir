@@ -1,0 +1,18 @@
+# crate_test — fabricated deploy pipeline exercising `platform-secret-env` in
+# its YAML form. Literal values are flagged; `${{ secrets.* }}` references are
+# not (they are resolved by the platform, not committed).
+name: deploy
+
+env:
+  CLOUDFLARE_API_TOKEN: "Kz9Qm2Lp7Rt4Wb1Xc8Lv6Yd3sA5cE0gJ2wU4iO"
+  FLY_API_TOKEN: "FlyV1 fm2_9xY2mQ7Zp3Rt6Wb1Xc8Lv4Yn5Ua6Be"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo deploying
+        env:
+          VERCEL_TOKEN: vca_9xY2mQ7Zp3Rt6Wb1Xc8Lv4Yn5Ua6Be

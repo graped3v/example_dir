@@ -1,0 +1,18 @@
+[package]
+name = "crate_test"
+version = "0.1.0"
+edition = "2021"
+description = "Deliberately vulnerable Rust crate for exercising firoscan detection rules."
+publish = false
+
+[features]
+# Some findings can only be expressed with undeclared/hallucinated imports or
+# type-confused code that will not compile. Those live behind this feature so the
+# default `cargo build` stays clean, while firoscan (which reads source text and
+# ignores cfg-gated modules) still reports them. Build with `--features fixtures`.
+fixtures = []
+
+[dependencies]
+
+[profile.release]
+overflow-checks = false
