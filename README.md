@@ -10,11 +10,6 @@ re-downloading a corpus.
 
 ## Running the scanner
 
-```sh
-# from the crate root
-/home/pi/ci/scanner/.venv/bin/firoscan . --format sarif --output /tmp/crate_test.sarif
-/home/pi/ci/scanner/.venv/bin/firoscan . --fail-on high      # exits 1 (gate trips)
-```
 
 Builds are not required (the rules are source/heuristic based), but the default
 `cargo build` is kept clean:
